@@ -97,6 +97,3 @@ if ($LASTEXITCODE -eq 0) {
 } else {
     Write-Host "❌ Erreur lors du démarrage du conteneur" -ForegroundColor Red
 }
-
-Write-Host "Appuyez sur une touche pour continuer..." -ForegroundColor Gray
-$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
