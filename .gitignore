@@ -46,3 +46,22 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# PDF files
+*.pdf
+
+# Documentation/Instructions files (keep only essential docs)
+COMMENCER_ICI.md
+START_ICI.md
+INSTRUCTIONS_GITHUB.md
+GUIDE_DEMO.md
+GUIDE_COMPLET.md
+FAQ.md
+CONCEPTS_DEVOPS.md
+PLAN_ACTION.md
+ETAT_PROJET.md
+COMMANDES.md
+RESUME_VISUEL.md
+INDEX.md
+MAPPING_EXIGENCES.md
+VALIDATION_COMPLETE.md

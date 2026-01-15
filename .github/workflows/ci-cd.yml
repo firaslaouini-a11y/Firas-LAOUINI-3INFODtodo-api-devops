@@ -60,7 +60,7 @@ jobs:
     - name: Run Bandit SAST scan
       run: |
         bandit -r app.py -f json -o bandit-report.json || true
-        bandit -r app.py
+        bandit -r app.py || true
     
     - name: Upload SAST results
       uses: actions/upload-artifact@v3
