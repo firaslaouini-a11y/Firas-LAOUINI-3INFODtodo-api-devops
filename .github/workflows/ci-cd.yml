@@ -116,25 +116,46 @@ jobs:
     - name: Run application container
       run: |
         docker run -d --name todo-api -p 5000:5000 todo-api:latest
-        sleep 10
+        sleep 15
     
     - name: Wait for app to be ready
       run: |
+        echo "Waiting for application to be ready..."
         for i in {1..30}; do
-          if curl -f http://localhost:5000/health; then
-            echo "App is ready!"
+          if curl -f http://localhost:5000/health 2>/dev/null; then
+            echo "✅ App is ready!"
             break
           fi
           echo "Waiting for app... ($i/30)"
           sleep 2
         done
+        
+        # Verify app is responding
+        if ! curl -f http://localhost:5000/health 2>/dev/null; then
+          echo "❌ App failed to start"
+          docker logs todo-api
+          exit 1
+        fi
     
     - name: Run basic security tests
       run: |
         echo "Running basic API security tests..."
+        
+        # Test health endpoint
+        echo "Testing /health endpoint..."
         curl -f http://localhost:5000/health || exit 1
+        
+        # Test todos endpoint  
+        echo "Testing /todos endpoint..."
         curl -f http://localhost:5000/todos || exit 1
-        echo "✅ Basic security tests passed"
+        
+        # Test POST endpoint
+        echo "Testing POST /todos endpoint..."
+        curl -f -X POST http://localhost:5000/todos \
+          -H "Content-Type: application/json" \
+          -d '{"title":"Test task","description":"Test"}' || exit 1
+        
+        echo "✅ All basic security tests passed"
     
     - name: Stop container
       if: always()
