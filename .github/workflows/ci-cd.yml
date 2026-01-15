@@ -160,8 +160,47 @@ jobs:
     needs: [build, dast]
     
     steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
     - name: Deployment summary
       run: |
         echo "✅ All checks passed!"
         echo "Docker image built and tested locally"
         echo "Ready for Kubernetes deployment"
+        
+    - name: Generate deployment report
+      run: |
+        cat << EOF > deployment-report.md
+        # 🚀 Deployment Report
+        
+        **Date**: $(date)
+        **Commit**: ${{ github.sha }}
+        **Branch**: ${{ github.ref_name }}
+        
+        ## ✅ Pipeline Status
+        
+        - **Tests**: ✅ Passed
+        - **SAST Scan**: ✅ Completed
+        - **Docker Build**: ✅ Success
+        - **DAST Scan**: ✅ Completed
+        
+        ## 📦 Artifacts
+        
+        - Docker image built successfully
+        - Security scan results available
+        
+        ## 🎯 Next Steps
+        
+        1. Deploy to Kubernetes: \`kubectl apply -f k8s/\`
+        2. Verify deployment: \`kubectl get pods -n devops-project\`
+        3. Access metrics: http://localhost:9090 (Prometheus)
+        
+        EOF
+        cat deployment-report.md
+        
+    - name: Upload deployment report
+      uses: actions/upload-artifact@v4
+      with:
+        name: deployment-report
+        path: deployment-report.md

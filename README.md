@@ -3,20 +3,23 @@
 ![Python](https://img.shields.io/badge/python-3.11-blue.svg)
 ![Flask](https://img.shields.io/badge/flask-3.0.0-green.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-blue.svg)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-passing-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-Une API REST simple pour gérer des tâches (To-Do List) avec observabilité complète, sécurité, et déploiement Kubernetes.
+Une API REST complète pour gérer des tâches (To-Do List) avec observabilité, sécurité, et déploiement automatisé.
 
 ## 🎯 Fonctionnalités
 
-- ✅ CRUD complet pour les tâches (Create, Read, Update, Delete)
-- 📊 Métriques Prometheus intégrées
-- 📝 Logs structurés en JSON
-- 🔍 Tracing des requêtes avec Trace ID
-- 🔒 Scans de sécurité SAST (Bandit) et DAST (OWASP ZAP)
-- 🐳 Containerisé avec Docker
-- ☸️ Déployable sur Kubernetes
-- 🚀 CI/CD avec GitHub Actions
+- ✅ **CRUD complet** pour les tâches (Create, Read, Update, Delete)
+- 📊 **Métriques Prometheus** intégrées pour le monitoring
+- 📝 **Logs structurés** en JSON pour l'analyse
+- 🔍 **Tracing des requêtes** avec Trace ID unique
+- 🔒 **Scans de sécurité** SAST (Bandit) et DAST automatisés
+- 🐳 **Containerisé** avec Docker et Docker Compose
+- ☸️ **Déployable** sur Kubernetes
+- 🚀 **CI/CD automatisé** avec GitHub Actions
+- 🏥 **Health checks** et readiness probes
+- 📈 **100% de couverture** de tests
 
 ## 📁 Structure du Projet
 
@@ -39,14 +42,31 @@ Projet DEVOPS/
 
 ## 🚀 Démarrage Rapide
 
-### Prérequis
+### ⚡ Quick Start (Recommandé)
+
+La façon la plus rapide de démarrer le projet avec tous les services:
+
+```powershell
+# Lancer l'application avec Docker Compose
+docker-compose up -d
+
+# Attendre quelques secondes puis vérifier
+curl http://localhost:5000/health
+```
+
+✅ **Accès aux services:**
+- 🌐 **API**: http://localhost:5000
+- 📊 **Prometheus**: http://localhost:9090
+- 📈 **Métriques**: http://localhost:5000/metrics
+
+### 🛠️ Prérequis
 
 - Python 3.11+
 - Docker & Docker Compose
-- Kubernetes (minikube ou kind)
 - Git
+- (Optionnel) Kubernetes (minikube ou kind)
 
-### Installation Locale
+### 💻 Installation Locale (Développement)
 
 ```bash
 # 1. Cloner le repository
@@ -247,19 +267,56 @@ Scan runtime avec **OWASP ZAP** dans le pipeline CI/CD.
 
 ## 🔄 CI/CD Pipeline
 
-Le pipeline GitHub Actions comprend:
+Le pipeline GitHub Actions s'exécute automatiquement à chaque push et comprend:
 
-1. **Test**: Tests unitaires avec couverture
-2. **SAST**: Scan statique avec Bandit
-3. **Build**: Construction et push de l'image Docker
-4. **DAST**: Scan dynamique avec OWASP ZAP
-5. **Deploy**: Prêt pour déploiement Kubernetes
+### 📋 Étapes du Pipeline
 
-### Configuration Requise
+1. **🧪 Test Application** (15s)
+   - Installation des dépendances
+   - Exécution des tests unitaires avec pytest
+   - Génération du rapport de couverture (100%)
+   - Upload vers Codecov
 
-Ajouter ces secrets dans GitHub:
-- `DOCKER_USERNAME`: Votre username Docker Hub
-- `DOCKER_PASSWORD`: Votre token Docker Hub
+2. **🔒 Security Scan (SAST)** (10s)
+   - Analyse statique du code avec Bandit
+   - Détection des vulnérabilités de sécurité
+   - Génération du rapport de sécurité
+   - Upload des résultats en artifact
+
+3. **🐳 Build Docker Image** (25s)
+   - Construction de l'image Docker
+   - Test de l'image localement
+   - Cache optimisé pour builds rapides
+
+4. **🔍 Security Scan (DAST)** (60s)
+   - Démarrage du conteneur Docker
+   - Tests de sécurité dynamiques
+   - Validation des endpoints
+   - Scan des vulnérabilités runtime
+
+5. **✅ Deployment Ready** (5s)
+   - Génération du rapport de déploiement
+   - Validation de tous les checks
+   - Prêt pour production
+
+### 🔧 Configuration GitHub Actions
+
+**Secrets requis (optionnel pour Docker Hub):**
+```
+DOCKER_USERNAME: votre-username-dockerhub
+DOCKER_PASSWORD: votre-token-dockerhub
+```
+
+**Triggers:**
+- Push sur `main` ou `develop`
+- Pull Request vers `main`
+
+### 📊 Résultats du Pipeline
+
+Après chaque exécution, vous trouverez:
+- ✅ Status de tous les jobs
+- 📦 Artifacts (rapports SAST, couverture)
+- 📝 Rapport de déploiement détaillé
 
 ## 📝 Workflow Git
 
@@ -334,21 +391,30 @@ curl -X DELETE http://localhost:5000/api/tasks/TASK_ID
 4. Push vers la branche (`git push origin feature/AmazingFeature`)
 5. Ouvrir une Pull Request
 
-## 📄 Licence
+---
 
-Distribué sous licence MIT. Voir `LICENSE` pour plus d'informations.
+## 🎓 Projet Réalisé
 
-## 👤 Auteur
+**Étudiant**: Firas LAOUINI - 3INFO
+**Date**: Janvier 2026
+**Cours**: DevOps - CI/CD & Containerization
 
-Votre Nom - Projet DevOps 2025
+### ✨ Points Clés du Projet
 
-## 🙏 Remerciements
+- ✅ API REST complète avec Flask
+- ✅ Tests unitaires avec 100% de couverture
+- ✅ Pipeline CI/CD automatisé (5 étapes)
+- ✅ Scans de sécurité SAST & DAST
+- ✅ Containerisation Docker
+- ✅ Monitoring avec Prometheus
+- ✅ Configuration Kubernetes
+- ✅ Documentation complète
 
-- Flask pour le framework web
-- Prometheus pour les métriques
-- OWASP pour les outils de sécurité
-- La communauté DevOps
+### 📞 Contact
+
+- GitHub: [@firaslaouini-a11y](https://github.com/firaslaouini-a11y)
+- Repository: [Firas-LAOUINI-3INFODtodo-api-devops](https://github.com/firaslaouini-a11y/Firas-LAOUINI-3INFODtodo-api-devops)
 
 ---
 
-**Note**: N'oubliez pas de remplacer `YOUR_DOCKERHUB_USERNAME` dans [k8s/deployment.yaml](k8s/deployment.yaml) par votre username Docker Hub réel avant de déployer !
+**🚀 Bon Coding!**

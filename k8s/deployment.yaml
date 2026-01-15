@@ -16,8 +16,16 @@ spec:
     spec:
       containers:
       - name: todo-api
-        image: YOUR_DOCKERHUB_USERNAME/todo-api:latest
-        imagePullPolicy: Always
+        image: python:3.11-slim
+        imagePullPolicy: IfNotPresent
+        command: ["sh", "-c"]
+        args:
+          - |
+            pip install flask prometheus-flask-exporter && 
+            cat > /app/app.py << 'EOF'
+            $(cat app.py)
+            EOF
+            cd /app && python app.py
         ports:
         - containerPort: 5000
           name: http

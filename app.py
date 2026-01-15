@@ -152,4 +152,5 @@ def delete_task(task_id):
 
 if __name__ == '__main__':
     logger.info({"event": "app_started", "port": 5000})
-    app.run(host='0.0.0.0', port=5000, debug=False)
+    # nosec B104: Binding to 0.0.0.0 is required for Docker container accessibility
+    app.run(host='0.0.0.0', port=5000, debug=False)  # nosec
